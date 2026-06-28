@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charlie & Shiralyn's Wedding Invitation</title>
+    
+    <!-- Google Fonts serving as elegant matches for Grimpt Brush (Pinyon Script/Cinzel Decorative) and Bike Park (Barlow Condensed/Montserrat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,600&family=Cinzel+Decorative:wght@700&family=Montserrat:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Reset & Base Styling --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #004B23; /* Deep Emerald Green */
+            color: #E6C687; /* Gold Font */
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- Custom Font Classes --- */
+        /* Alternative for Grimpt Brush */
+        .font-grimpt {
+            font-family: 'Pinyon Script', cursive;
+            color: #F3E5AB; /* Vibrant highlighted gold */
+        }
+        
+        /* Alternative for Bike Park */
+        .font-bikepark {
+            font-family: 'Barlow Condensed', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* --- Theme Background Design (Rings, Hearts, Envelopes) --- */
+        .bg-icon {
+            position: fixed;
+            color: rgba(230, 198, 135, 0.04); /* Ultra-subtle transparent gold */
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            font-family: sans-serif;
+        }
+        .icon-ring1 { font-size: 12rem; top: 5%; left: -2%; transform: rotate(-15deg); }
+        .icon-heart1 { font-size: 8rem; top: 40%; right: 2%; transform: rotate(20deg); }
+        .icon-envelope1 { font-size: 10rem; bottom: 10%; left: 3%; transform: rotate(-10deg); }
+        .icon-ring2 { font-size: 9rem; bottom: 30%; right: -2%; transform: rotate(35deg); }
+
+        /* --- Layout Container --- */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- Section Box Styling --- */
+        section {
+            background-color: rgba(0, 37, 17, 0.75); /* Dark emerald overlay for sharp text contrast */
+            border: 2px solid #E6C687;
+            border-radius: 12px;
+            padding: 50px 30px;
+            margin: 40px 0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        /* --- Headings --- */
+        h1.font-grimpt {
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 5px;
+        }
+
+        .main-subtitle {
+            font-size: 2rem;
+            margin-top: 10px;
+            color: #E6C687;
+        }
+
+        .date-badge {
+            font-size: 4rem;
+            margin: 25px 0 10px 0;
+            line-height: 1;
+        }
+
+        .save-the-date {
+            font-size: 1.6rem;
+            letter-spacing: 6px;
+            color: #E6C687;
+        }
+
+        .section-title {
+            font-size: 3.8rem;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(230, 198, 135, 0.3);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* --- Details Grid --- */
+        .details-container {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            margin-bottom: 35px;
+        }
+
+        .detail-heading {
+            font-size: 3.2rem;
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+
+        .detail-text {
+            font-size: 1.1rem;
+            color: #f5ebd6;
+            padding-left: 5px;
+        }
+
+        /* --- RSVP & Contact --- */
+        .contact-row {
+            font-size: 2.8rem;
+            margin: 15px 0;
+            line-height: 1.2;
+        }
+        
+        .contact-row span {
+            font-size: 1.4rem;
+            vertical-align: middle;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        /* --- Interactive RSVP Button --- */
+        .rsvp-button {
+            display: inline-block;
+            background-color: #E6C687;
+            color: #004B23;
+            text-decoration: none;
+            padding: 15px 45px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: 2px solid #E6C687;
+        }
+
+        .rsvp-button:hover {
+            background-color: transparent;
+            color: #E6C687;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230, 198, 135, 0.4);
+        }
+
+        /* --- Floating Audio Player Control --- */
+        .audio-toggle {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #E6C687;
+            color: #004B23;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            z-index: 1000;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-family: 'Barlow Condensed', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+        }
+
+        #hidden-youtube-player {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border: 0;
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Subtle Background Shapes (Rings, Hearts, Envelopes) -->
+    <div class="bg-icon icon-ring1">💍</div>
+    <div class="bg-icon icon-heart1">❤️</div>
+    <div class="bg-icon icon-envelope1">✉️</div>
+    <div class="bg-icon icon-ring2">💍</div>
+
+    <!-- Hidden Background Music Stream -->
+    <iframe id="hidden-youtube-player" 
+            src="https://www.youtube.com/embed/QgaTQ5-XfMM?enablejsapi=1&controls=0&rel=0" 
+            allow="autoplay">
+    </iframe>
+
+    <!-- Audio Interaction Button -->
+    <button class="audio-toggle" id="audioBtn" onclick="handleMusicToggle()">
+        🎵 Play background music
+    </button>
+
+    <div class="container">
+
+        <!-- SECTION 1: Header / Cover -->
+        <section>
+            <h1 class="font-grimpt">Charlie and Shiralyn</h1>
+            <div class="main-subtitle font-bikepark">Are getting married</div>
+            
+            <div class="date-badge font-grimpt">December 29, 2026</div>
+            <div class="save-the-date font-bikepark">Save The Date</div>
+        </section>
+
+        <!-- SECTION 2: Event Details -->
+        <section>
+            <h2 class="section-title font-grimpt">Everything You Need To Know</h2>
+            
+            <div class="details-container">
+                <!-- When Section -->
+                <div class="detail-item">
+                    <h3 class="detail-heading font-grimpt">When</h3>
+                    <p class="detail-text">We've reserved December 29, 2026, for our special day—please save the date! ❤️</p>
+                </div>
+
+                <!-- Where Section -->
+                <div class="detail-item">
+                    <h3 class="detail-heading font-grimpt">Where</h3>
+                    <p class="detail-text">Sholem Mactan, Mactan proper, Going to Punta Engano road. before Mactan Shrine.</p>
+                </div>
+
+                <!-- Wear Section -->
+                <div class="detail-item">
+                    <h3 class="detail-heading font-grimpt">Wear</h3>
+                    <p class="detail-text">We would love for everyone to join us in formal attire. Ladies, please wear any shade of dark green, and gentlemen, please wear beige.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: RSVP Connection Box -->
+        <section>
+            <h2 class="section-title font-grimpt" style="margin-bottom: 15px;">RSVP with us before our Big Day!</h2>
+            
+            <div class="contact-row font-grimpt">Phone: <span class="font-bikepark">0960 200 5445</span></div>
+            <div class="contact-row font-grimpt" style="margin-bottom: 20px;">Email: <span class="font-bikepark">mipsalmist17@gmail.com</span></div>
+
+            <!-- Your Clickable Google Form RSVP Button Link -->
+            <a href="https://forms.gle/EMwcPpa6wHhTgJmg9" target="_blank" class="rsvp-button">RSVP</a>
+        </section>
+
+    </div>
+
+    <!-- JavaScript to Safely Control Background Track via YouTube Player Framework -->
+    <script>
+        var inviteAudioPlayer;
+        var audioPlaying = false;
+        
+        function onYouTubeIframeAPIReady() {
+            inviteAudioPlayer = new YT.Player('hidden-youtube-player');
+        }
+
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        function handleMusicToggle() {
+            var btn = document.getElementById('audioBtn');
+            if (!audioPlaying) {
+                inviteAudioPlayer.playVideo();
+                btn.innerHTML = "⏸ Pause Background Music";
+                audioPlaying = true;
+            } else {
+                inviteAudioPlayer.pauseVideo();
+                btn.innerHTML = "🎵 Play Background Music";
+                audioPlaying = false;
+            }
+        }
+    </script>
+
+</body>
+</html>
